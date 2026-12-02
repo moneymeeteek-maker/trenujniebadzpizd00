@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+
+<html lang="pl">
+
+<head>
+
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#090b16"><title>PLAN KRYSTIANA // Plan treningowy</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root{--bg:#090b16;--panel:#141a2d;--line:#ffffff20;--txt:#f5f6ff;--muted:#aab3cd;--violet:#a58aff;--cyan:#62e5df;--lime:#8ae3a7}
+
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#302052 0,transparent 36%),radial-gradient(ellipse at 95% 35%,#103b46 0,transparent 30%),var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;min-height:100vh}
+
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#fff08 1px,transparent 1px),linear-gradient(90deg,#fff08 1px,transparent 1px);background-size:42px 42px;opacity:.2;z-index:-1}
+
+.wrap{max-width:1150px;margin:auto;padding:25px 22px 65px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:50px}.brand{font:700 15px 'Space Grotesk';letter-spacing:.13em}.brand small{display:block;color:var(--muted);font:600 10px 'DM Sans';letter-spacing:.18em;margin-top:5px}.pill{font-size:11px;color:#d8dff3;border:1px solid var(--line);border-radius:30px;padding:9px 13px;background:#ffffff09}
+
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:end}.tag{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.22em}.hero h1{font:700 clamp(38px,6vw,67px)/.98 'Space Grotesk';letter-spacing:-.05em;margin:15px 0}.hero h1 span{background:linear-gradient(90deg,#b8a5ff,var(--cyan));color:transparent;background-clip:text}.hero p{color:var(--muted);line-height:1.7;max-width:630px;font-size:14px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat,.panel{background:linear-gradient(145deg,#ffffff10,#ffffff04);border:1px solid var(--line);border-radius:17px;padding:17px}.stat b{font:700 28px 'Space Grotesk';display:block}.stat span{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+
+.motivation{margin:26px 0;padding:19px 22px;border:1px solid #a58aff66;border-radius:18px;background:linear-gradient(100deg,#a58aff20,#62e5df0c);font:600 14px/1.6 'Space Grotesk';box-shadow:0 12px 40px #0004}.motivation strong{color:#c6b8ff}
+
+.progress{display:flex;gap:15px;align-items:center;padding:16px 19px;background:#141a2ddd;border:1px solid var(--line);border-radius:17px;margin-bottom:30px}.ring{width:55px;height:55px;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--cyan) var(--p,0%),#ffffff17 0);position:relative;flex:none}.ring:before{content:"";position:absolute;inset:5px;background:#141a2d;border-radius:50%}.ring b{position:relative;font-size:12px}.progtext{flex:1}.progtext b{display:block}.progtext small{color:var(--muted)}button{font:inherit;cursor:pointer}.reset,.search{background:#ffffff09;border:1px solid var(--line);color:white;border-radius:11px;padding:10px 12px}.heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0 0 15px}.heading h2{font:700 23px 'Space Grotesk';margin:0}.heading p{font-size:12px;color:var(--muted);margin:5px 0 0}.days{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.day{background:#171d32;border:1px solid var(--line);border-radius:16px;padding:17px;text-align:left;color:white;transition:.2s}.day:hover,.day.active{transform:translateY(-3px);border-color:var(--violet);background:#262347}.day small{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:.15em}.day b{display:block;font:700 18px 'Space Grotesk';margin:8px 0}.day span{color:var(--muted);font-size:11px}.workhead{display:flex;justify-content:space-between;align-items:center;margin:28px 0 13px}.workhead h3{font:700 20px 'Space Grotesk';margin:0}.workhead span{font-size:11px;color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.exercise{display:flex;align-items:center;gap:13px;text-align:left;color:white;background:linear-gradient(120deg,#1b2239,#111729);border:1px solid var(--line);border-radius:15px;padding:15px;transition:.2s;animation:up .35s both}.exercise:hover{transform:translateY(-3px);border-color:#62e5df88}.exercise.done{border-color:#8ae3a766}.ico{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#a58aff30,#62e5df20);display:grid;place-items:center;font-size:19px;flex:none}.excopy{flex:1}.excopy b{font-size:13px;display:block}.excopy small{color:var(--muted);font-size:11px;display:block;margin-top:5px}.arrow{font-size:21px;color:#aab3cd}.notice{margin-top:27px;color:#c6cee3;background:#62e5df0b;border:1px solid #62e5df33;border-radius:16px;padding:17px;font-size:12px;line-height:1.7}.notice b{color:white}.footer{text-align:center;color:#76809e;font-size:10px;letter-spacing:.15em;margin-top:35px}
+
+.modal{position:fixed;inset:0;z-index:5;background:#050711dc;backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:15px}.modal.open{display:flex}.box{width:min(740px,100%);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#202747,#101629);border:1px solid #a58aff66;border-radius:22px;box-shadow:0 30px 100px #000b;animation:pop .25s}.mhead{padding:22px 24px;border-bottom:1px solid var(--line);position:relative}.mhead small{color:var(--cyan);font-size:10px;letter-spacing:.17em;font-weight:800}.mhead h2{font:700 27px 'Space Grotesk';margin:9px 45px 7px 0}.mhead p{font-size:12px;color:var(--muted);margin:0}.close{position:absolute;right:17px;top:17px;background:#ffffff10;color:white;border:1px solid var(--line);border-radius:10px;width:35px;height:35px;font-size:20px}.mbody{padding:21px 24px 24px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:19px}.chip{padding:8px 10px;background:#ffffff0b;border:1px solid var(--line);border-radius:9px;font-size:11px}.chip b{color:var(--cyan)}h3.sub{font:700 15px 'Space Grotesk';margin:0 0 12px}.steps{padding:0;list-style:none;counter-reset:s}.steps li{counter-increment:s;position:relative;padding:0 0 12px 34px;font-size:12px;line-height:1.65;color:#d4daec}.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:23px;height:23px;border-radius:8px;background:#a58aff30;color:#d0c3ff;display:grid;place-items:center;font-weight:800;font-size:10px}.tip{background:#62e5df0d;border:1px solid #62e5df30;padding:13px;border-radius:12px;font-size:11px;line-height:1.6;color:#c5d4e4;margin:15px 0}.tip b{color:var(--cyan)}.sethead{display:flex;justify-content:space-between;margin:18px 0 10px;font:700 14px 'Space Grotesk'}.sethead small{font:400 11px 'DM Sans';color:var(--muted)}.sets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.set{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 5px;background:#ffffff08;border:1px solid var(--line);border-radius:10px;font-size:11px}.set input{accent-color:#8ae3a7;width:16px;height:16px}.set:has(input:checked){background:#8ae3a711;border-color:#8ae3a777;color:var(--lime)}.cheer{display:none;margin-top:15px;padding:16px;border-radius:14px;background:linear-gradient(100deg,#a58aff24,#62e5df1c);border:1px solid #a58aff66;font:700 14px/1.55 'Space Grotesk';text-align:center;animation:pop .3s}.cheer.show{display:block}.cheer span{color:#c8b9ff}.actions{display:flex;justify-content:space-between;gap:10px;margin-top:17px}.action{padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:#ffffff0a;color:white;font-size:11px}.primary{background:linear-gradient(100deg,#a58aff,#62e5df);border:0;color:#101426;font-weight:800}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;transition:.25s;background:#1a2840;border:1px solid #62e5df77;padding:11px 15px;border-radius:12px;font-size:12px;z-index:9}.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+
+@media(max-width:700px){.wrap{padding:18px 14px 45px}.top{margin-bottom:38px}.hero{grid-template-columns:1fr}.stats{max-width:380px}.days{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.heading{align-items:stretch;flex-direction:column}.search{width:100%}.mhead,.mbody{padding-left:17px;padding-right:17px}.pill{display:none}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style></head>
+
+<body><main class="wrap">
+
+<header class="top"><div class="brand">PLAN KRYSTIANA // CALISTHENICS<small>BEGINNER TRAINING PROTOCOL</small></div><div class="pill">3 DNI • PON / ŚR / PT</div></header>
+
+<section class="hero"><div><div class="tag">LEVEL 01 — START FROM ZERO</div><h1>Nie kombinuj.<br><span>Rób robotę.</span></h1><p>Plan Krystiana rozpisany od podstaw. Kliknij ćwiczenie, przeczytaj instrukcję, wykonuj spokojnie i odhaczaj serie. Nie musisz być mocny pierwszego dnia — masz stawać się mocniejszy z każdym tygodniem.</p></div><div class="stats"><div class="stat"><b>3</b><span>Treningi w tygodniu</span></div><div class="stat"><b>21</b><span>Ćwiczeń w planie</span></div><div class="stat"><b>45–75</b><span>Minut na trening</span></div><div class="stat"><b>01</b><span>Cel: regularność</span></div></div></section>
+
+<div class="motivation">„Jeśli nie chcesz być jak <strong>Paweł</strong>, musisz ciężko zapierdalać. Nie szukaj wymówek — rób swoje, ale z głową. <strong>Każdy trening to krok do przodu.</strong>”</div>
+
+<section class="progress"><div class="ring" id="ring"><b id="pct">0%</b></div><div class="progtext"><b>Postęp Krystiana</b><small id="progressText">Zrobione serie: 0</small></div><button class="reset" id="reset">Reset ↺</button></section>
+
+<div class="heading"><div><h2>Plan tygodnia</h2><p>Poniedziałek — Push • Środa — Pull • Piątek — Full Body</p></div><input class="search" id="search" placeholder="⌕ Szukaj ćwiczenia..."></div>
+
+<nav class="days" id="days"></nav>
+
+<div class="workhead"><h3 id="workTitle">PUSH</h3><span id="dayLabel">PONIEDZIAŁEK • 7 ĆWICZEŃ</span></div><section class="grid" id="grid"></section>
+
+<div class="notice"><b>Zasady dla początkującego:</b><br>• Rozgrzewka 5–10 min: krążenia barków i nadgarstków, marsz/trucht w miejscu, lekkie przysiady i pompki przy ścianie.<br>• Odpoczywaj 60–90 s między seriami; jeśli oddech nie wrócił, odpocznij dłużej.<br>• Zakres powtórzeń to cel, nie rozkaz. Zacznij od dolnej granicy lub łatwiejszej wersji. Zostaw 1–3 powtórzenia w zapasie i pilnuj techniki.<br>• Regeneracja: 7–9 h snu, regularne jedzenie i dni odpoczynku. Ostry ból, zawroty głowy lub duszność to sygnał, by przerwać.<br>• Dipy między krzesłami rób tylko na stabilnym, nieruchomym sprzęcie. Nie używaj chwiejnych mebli ani nie schodź głęboko, jeśli barki bolą.<br>• Wiosłowanie pod stołem tylko wtedy, gdy stół jest naprawdę ciężki, stabilny i nie może się przewrócić. Jeśli nie masz pewnego stanowiska, pomiń tę wersję i wybierz bezpieczne wiosłowanie z plecakiem.</div>
+
+<div class="footer">PLAN KRYSTIANA • CONSISTENCY OVER EXCUSES • ONE REP AT A TIME</div></main>
+
+<div class="modal" id="modal"><div class="box"><header class="mhead"><small id="mday"></small><button class="close" id="close">×</button><h2 id="mname"></h2><p id="msub"></p></header><div class="mbody"><div class="chips" id="chips"></div><h3 class="sub">Jak wykonać — krok po kroku</h3><ol class="steps" id="steps"></ol><div class="tip" id="tip"></div><div class="sethead"><span>Odhacz wykonane serie</span><small id="setCount"></small></div><div class="sets" id="sets"></div><div class="cheer" id="cheer">DANIEL W CIEBIE WIERZY!<br><span>LEĆ Z TYM I PRZESTAŃ BYĆ PIZD00 🔥</span></div><div class="cheer" id="surprise" style="display:none"></div><div class="actions"><button class="action" id="prev">← Poprzednie</button><button class="action primary" id="next">Następne ćwiczenie →</button></div></div></div></div><div class="toast" id="toast"></div>
+
+<script>
+
+const plan=[
+
+{day:"Dzień 1",date:"Poniedziałek",name:"PUSH",subtitle:"Klatka, barki, triceps",items:[
+
+["Pompki klasyczne",4,"12–20",["Ustaw dłonie trochę szerzej niż barki, palce skieruj do przodu. Wyprostuj nogi i oprzyj się na palcach stóp.","Napnij brzuch i pośladki — głowa, plecy i biodra mają tworzyć jedną linię.","Powoli ugnij łokcie i opuść klatkę w stronę podłogi. Łokcie prowadź lekko po skosie, nie rozkładaj ich szeroko.","Odepchnij podłogę i wróć do góry. Nie zapadaj biodrami."],"Początkujący: rób pompki przy ścianie, na blacie lub na kolanach. Wybierz wersję, w której zrobisz kilka czystych powtórzeń."],
+
+["Pompki diamentowe",3,"8–15",["Ustaw dłonie blisko siebie pod klatką. Kciuki i palce wskazujące mogą tworzyć kształt diamentu, ale nie muszą się stykać.","Wyprostuj ciało i napnij brzuch. Łokcie prowadź bliżej tułowia.","Uginaj ramiona i opuszczaj klatkę w kierunku dłoni, tylko w zakresie bez bólu nadgarstków i łokci.","Odepchnij się do góry, nie wyginając pleców."],"To trudna odmiana. Zacznij od pompek diamentowych na kolanach albo dłoniach opartych o podwyższenie. Nie wymuszaj idealnego diamentu."],
+
+["Pike push-ups",4,"8–12",["Ustaw dłonie na podłodze na szerokość barków. Unieś biodra wysoko, tworząc kształt odwróconej litery V.","Przenieś ciężar lekko na ręce, patrz między dłonie i napnij brzuch.","Uginaj łokcie, opuszczając głowę w stronę podłogi nieco przed dłonie.","Odepchnij podłoże i wróć do pozycji startowej."],"Ćwiczenie mocno angażuje barki. Zacznij od mniejszego pochylenia i nie opuszczaj głowy gwałtownie."],
+
+["Pompki z nogami na podwyższeniu",3,"10–15",["Oprzyj stopy na stabilnym, niskim podwyższeniu, np. solidnym stopniu. Dłonie ustaw na podłodze nieco szerzej niż barki.","Ustaw ciało w jednej linii, napnij brzuch i pośladki.","Uginaj łokcie i opuszczaj klatkę w kierunku podłogi.","Odepchnij się do góry. Podwyższenie ma być stabilne i nie może się przesuwać."],"To trudniejsze niż zwykłe pompki. Jeśli nie umiesz wykonać ich technicznie, rób klasyczne lub z rękami na podwyższeniu."],
+
+["Dipy na krześle (między meblami)",3,"8–15",["Używaj wyłącznie stabilnego, nieruchomego krzesła lub poręczy. Nie ustawiaj dwóch lekkich mebli, które mogą się rozsunąć.","Oprzyj dłonie na krawędzi za biodrami, przesuń biodra przed siedzisko i ugnij kolana.","Powoli uginaj łokcie, opuszczając biodra tylko trochę. Barków nie wciskaj głęboko poniżej łokci.","Odepchnij się dłońmi i wróć do góry."],"Dipy na krześle mogą mocno obciążać barki. Jeśli czujesz ból, pomiń je i wykonaj wąskie pompki przy ścianie lub na podwyższeniu. Nigdy nie używaj chwiejnych mebli."],
+
+["Pompki pseudo planche",3,"6–10",["Przyjmij pozycję pompki, ale ustaw dłonie nieco niżej, w okolicy dolnej części klatki lub talii, palce skierowane lekko na zewnątrz.","Napnij brzuch i pośladki. Delikatnie pochyl barki przed linię dłoni.","Uginaj łokcie i opuszczaj klatkę pod kontrolą, zachowując pochylenie.","Odepchnij się do góry bez utraty ustawienia dłoni i barków."],"To zaawansowana wersja. Zacznij od zwykłych pompek z niewielkim pochyleniem. Nie przeciążaj nadgarstków — przerwij przy bólu."],
+
+["Unoszenie nóg w podporze",3,"15–20",["Ustaw dłonie na stabilnym podparciu, wyprostuj łokcie i unieś ciało do podporu. Jeśli nie masz poręczy, użyj stabilnych uchwytów lub wykonaj unoszenie kolan w leżeniu.","Napnij brzuch, nie kołysz tułowiem.","Unieś kolana lub wyprostowane nogi w kierunku klatki piersiowej, bez bujania.","Powoli opuść nogi do pozycji startowej."],"Nie huśtaj ciałem. Dla początkującego najlepsze będą unoszenia ugiętych kolan; pełne wyprostowane nogi są znacznie trudniejsze."]
+
+]},
+
+{day:"Dzień 2",date:"Środa",name:"PULL",subtitle:"Plecy, biceps, core",items:[
+
+["Podciąganie / australijskie wiosłowanie",4,"5–12",["Jeśli masz drążek: złap go nachwytem, napnij brzuch i podciągaj klatkę w stronę drążka. Opuść się powoli.","Jeśli nie masz drążka: wybierz australijskie wiosłowanie pod bardzo stabilnym stołem, który nie przesunie się ani nie przewróci.","Połóż się pod stołem, chwyć jego solidną krawędź, ustaw ciało w jednej linii i przyciągaj klatkę do blatu.","Powoli opuszczaj ciało. Jeśli nie masz pewnego stołu, nie improwizuj — użyj bezpiecznego wariantu wiosłowania plecakiem."],"Nie podciągaj się pod lekkim, szklanym, składanym ani chwiejnie stojącym stołem. Bezpieczeństwo jest ważniejsze niż wykonanie ćwiczenia."],
+
+["Superman hold",4,"30–45 s",["Połóż się na brzuchu na macie lub miękkim podłożu. Wyprostuj ręce przed sobą, nogi trzymaj prosto.","Delikatnie napnij brzuch i pośladki.","Unieś jednocześnie ręce, klatkę piersiową i uda tylko kilka centymetrów nad podłogę.","Utrzymaj pozycję, oddychaj spokojnie, a następnie powoli opuść ciało."],"Nie zadzieraj głowy i nie wyginaj mocno lędźwi. Jeśli czujesz ucisk w dole pleców, unoś tylko ręce lub nogi albo skróć czas."],
+
+["Wiosłowanie na krześle",4,"10–20",["Usiądź stabilnie na krześle, stopy oprzyj płasko o podłogę. Pochyl tułów lekko do przodu z prostymi plecami.","Ugnij łokcie i prowadź je w tył, ściągając łopatki, jak przy przyciąganiu uchwytów do tułowia.","Zatrzymaj ruch na sekundę, a potem powoli wyprostuj ręce.","Jeśli planujesz używać plecaka jako obciążenia, trzymaj go oburącz i wykonuj ruch lekko pochylony, bez szarpania."],"Samo naśladowanie ruchu bez obciążenia daje niewielki opór. Nie ciągnij za oparcie krzesła, jeśli nie jest do tego przeznaczone."],
+
+["Pompki wąskie (biceps)",3,"8–15",["Ustaw dłonie nieco węziej niż barki, ale tak, by nadgarstki były wygodne. Palce skieruj do przodu.","Napnij brzuch i utrzymaj ciało w jednej linii.","Uginaj łokcie blisko tułowia i opuszczaj klatkę w stronę podłogi.","Odepchnij się do góry, nie zapadając biodrami."],"To nadal głównie ruch pchający, mocno pracują też triceps i klatka. Ułatwienie: dłonie na stabilnym blacie lub pompki z kolan."],
+
+["Face pulls z gumy — ruch imitacyjny",3,"15–20",["Stań prosto, wyciągnij ręce przed siebie na wysokości twarzy, jakbyś trzymał gumę.","Ustaw łokcie lekko ugięte, barki opuść z dala od uszu.","Rozsuń dłonie na boki i prowadź łokcie do tyłu, ściągając łopatki.","Powoli wróć do pozycji początkowej."],"W planie zaznaczono brak sprzętu — to tylko imitacja ruchu, więc opór będzie niewielki. Nie szarp i nie unoś barków."],
+
+["Hollow body hold",3,"30–45 s",["Połóż się na plecach i dociśnij dolną część pleców do podłogi.","Napnij brzuch, unieś łopatki oraz nogi kilka centymetrów nad ziemię.","Ręce wyciągnij za głowę, jeśli potrafisz utrzymać plecy dociśnięte; łatwiejsza wersja to ręce wzdłuż tułowia i ugięte kolana.","Oddychaj spokojnie i utrzymaj pozycję. Przerwij, gdy lędźwie odrywają się od podłogi."],"Nie walcz o czas kosztem pleców. Zacznij od 10–15 sekund lub wersji z ugiętymi kolanami, nawet jeśli w tabeli jest 30–45 s."],
+
+["Russian twists",3,"20–30",["Usiądź na podłodze, zegnij kolana i oprzyj pięty o ziemię. Wyprostuj plecy i lekko odchyl tułów.","Złącz dłonie przed klatką piersiową. Napnij brzuch.","Obracaj klatkę piersiową i dłonie raz w jedną, raz w drugą stronę. Biodra pozostają możliwie nieruchome.","Licz każde dotknięcie strony jako jedno powtórzenie albo wykonuj po 10–15 na stronę."],"Początkujący powinien trzymać stopy na podłodze i skręcać się płytko. Nie szarp kręgosłupem i nie rób ruchu z rozpędu."]
+
+]},
+
+{day:"Dzień 3",date:"Piątek",name:"FULL BODY",subtitle:"Wydolność + siła",items:[
+
+["Przysiady",4,"20–30",["Stań na szerokość barków, palce stóp skieruj lekko na zewnątrz.","Cofnij biodra i uginaj kolana, jakbyś siadał na krześle. Pięty zostają na podłodze.","Zejdź do głębokości, którą kontrolujesz, utrzymując plecy neutralnie.","Odepchnij się całą stopą i wróć do stania."],"Zacznij od 10–15 powtórzeń, jeśli 20–30 oznaczałoby utratę techniki. Kolana prowadź w kierunku palców."],
+
+["Wykroki",3,"12–16 / noga",["Stań prosto, stopy na szerokość bioder. Napnij brzuch.","Zrób kontrolowany krok do przodu i opuść biodra, uginając oba kolana.","Przednie kolano prowadź nad stopą, a tułów utrzymuj stabilnie.","Odepchnij się przednią stopą i wróć do pozycji startowej. Zmień nogę."],"Możesz trzymać się ściany dla równowagi. Zacznij od krótszego zakresu; nie pozwól kolanu zapadać się do środka."],
+
+["Pompki burpees",4,"8–15",["Stań prosto. Ugnij kolana, połóż dłonie na podłodze i przejdź stopami do pozycji deski.","Wykonaj pompkę tylko jeśli potrafisz ją zrobić poprawnie; w przeciwnym razie opuść kolana lub pomiń pompkę.","Przyciągnij stopy z powrotem pod biodra i wyprostuj się. Podskok jest opcjonalny.","Powtarzaj płynnie, ale bez pośpiechu."],"To intensywne ćwiczenie. Wersja początkująca: odkładaj dłonie na podwyższenie, odstawiaj nogi po jednej i nie rób podskoku."],
+
+["Mountain climbers",3,"30–45 s",["Przyjmij wysoką deskę: dłonie pod barkami, ciało w jednej linii.","Napnij brzuch i przyciągnij jedno kolano w stronę klatki piersiowej.","Odstaw stopę i przyciągnij drugie kolano. Kontynuuj naprzemiennie.","Utrzymuj biodra stabilnie, nie podskakuj całym tułowiem."],"Zacznij wolno, krok po kroku. Jeśli nadgarstki bolą, oprzyj dłonie na stabilnym podwyższeniu."],
+
+["Wykroki boczne",3,"12–16 / noga",["Stań szerzej niż biodra, palce stóp skieruj lekko na zewnątrz.","Przenieś ciężar na jedną nogę, ugnij jej kolano i cofnij biodra, a drugą nogę pozostaw wyprostowaną.","Odepchnij się stopą ugiętej nogi i wróć do środka.","Wykonaj ruch na drugą stronę."],"Nie odrywaj pięty uginanej nogi. Zacznij od płytkiego zejścia i kontroluj kolano."],
+
+["Plank",4,"45–60 s",["Oprzyj przedramiona na podłodze, łokcie ustaw pod barkami. Wyprostuj nogi i oprzyj się na palcach stóp.","Napnij brzuch i pośladki, ustaw ciało w jednej linii od głowy do pięt.","Patrz w podłogę, oddychaj spokojnie i nie unoś ani nie opuszczaj bioder.","Zakończ serię, gdy tracisz ustawienie."],"Nie musisz od razu trzymać 45–60 sekund. Zacznij od 15–25 sekund w dobrej pozycji i stopniowo wydłużaj czas."],
+
+["Brzuszki skośne",3,"20–30",["Połóż się na plecach, ugnij kolana i ustaw stopy na podłodze.","Połóż dłonie lekko przy skroniach lub skrzyżuj ręce na klatce. Nie ciągnij głowy.","Unieś łopatki i skieruj prawy bark w stronę lewego kolana, wróć, a następnie zmień stronę.","Wykonuj krótkie, kontrolowane ruchy, napinając brzuch."],"Nie ciągnij szyi i nie rób gwałtownych skrętów. Jeśli kark się napina, zmniejsz zakres albo wybierz spokojne spięcia brzucha."]
+
+]}
+
+];
+
+const total=plan.reduce((s,d)=>s+d.items.reduce((a,e)=>a+e[1],0),0),store='krystianBeginnerPlanV2';let done=JSON.parse(localStorage.getItem(store)||'{}'),day=0,ex=0;
+
+const $=id=>document.getElementById(id),k=(d,i)=>d+'-'+i;
+
+function count(){return Object.values(done).reduce((s,a)=>s+(Array.isArray(a)?a.filter(Boolean).length:0),0)}
+
+function save(){localStorage.setItem(store,JSON.stringify(done));update()}
+
+function update(){let n=count(),p=Math.round(n/total*100);$('pct').textContent=p+'%';$('ring').style.setProperty('--p',p+'%');$('progressText').textContent=`Zrobione serie: ${n} z ${total}`}
+
+function renderDays(){$('days').innerHTML=plan.map((d,i)=>`<button class="day ${i===day?'active':''}" data-day="${i}"><small>0${i+1} / ${d.date.toUpperCase()}</small><b>${d.name}</b><span>${d.subtitle} • ${d.items.length} ćwiczeń</span></button>`).join('');document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{day=+b.dataset.day;renderDays();renderGrid()})}
+
+function renderGrid(){let d=plan[day],q=$('search').value.toLowerCase();$('workTitle').textContent=d.name+' — '+d.subtitle;$('dayLabel').textContent=d.date.toUpperCase()+' • '+d.items.length+' ĆWICZEŃ';let arr=d.items.map((e,i)=>({e,i})).filter(x=>x.e[0].toLowerCase().includes(q));$('grid').innerHTML=arr.map(({e,i})=>{let n=(done[k(day,i)]||[]).filter(Boolean).length;return `<button class="exercise ${n===e[1]?'done':''}" data-ex="${i}"><span class="ico">✦</span><span class="excopy"><b>${e[0]}</b><small>${e[1]} serie • ${e[2]} ${n?` • ${n}/${e[1]} zrobione`:''}</small></span><span class="arrow">›</span></button>`}).join('')||'<p>Nie znaleziono ćwiczenia.</p>';document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>open(+b.dataset.ex))}
+
+function open(i){ex=i;let d=plan[day],e=d.items[i],arr=done[k(day,i)]||Array(e[1]).fill(false);$('mday').textContent=`DZIEŃ 0${day+1} • ${d.name} • ${d.date.toUpperCase()}`;$('mname').textContent=e[0];$('msub').textContent=`Ćwiczenie ${i+1} z ${d.items.length} • dla początkującego: spokojnie i technicznie`;$('chips').innerHTML=`<span class="chip"><b>${e[1]}</b> serii</span><span class="chip"><b>${e[2]}</b> powtórzeń / czas</span>`;$('steps').innerHTML=e[3].map(x=>`<li>${x}</li>`).join('');$('tip').innerHTML='<b>Wskazówka dla Krystiana:</b> '+e[4];$('sets').innerHTML=arr.map((v,n)=>`<label class="set"><input type="checkbox" data-set="${n}" ${v?'checked':''}> Seria ${n+1}</label>`).join('');$('setCount').textContent=`${arr.filter(Boolean).length}/${e[1]} wykonane`;$('cheer').classList.toggle('show',arr.every(Boolean));$('sets').querySelectorAll('input').forEach(c=>c.onchange=()=>{let a=done[k(day,i)]||Array(e[1]).fill(false);a[+c.dataset.set]=c.checked;done[k(day,i)]=a;save();$('setCount').textContent=`${a.filter(Boolean).length}/${e[1]} wykonane`;$('cheer').classList.toggle('show',a.every(Boolean));renderGrid();if(c.checked){toast('Seria zaliczona. Dobra robota, Krystian!');if(day===2&&i===2&&+c.dataset.set===1){$('surprise').style.display='block';$('surprise').innerHTML='🎉 BRAWO, WIDZĘ, ŻE ŁADNIE NAKURWIASZ!<br><span>Robisz progres i jesteś lepszy niż wczoraj. DANIEL JEST Z CIEBIE W CHUJ DUMNY! 🔥</span>';toast('NIESPODZIANKA ODBLOKOWANA! 🔥')}else if(a.every(Boolean)){ $('surprise').style.display='block';$('surprise').innerHTML='💪 ĆWICZENIE ZALICZONE!<br><span>Krystian, Daniel widzi tę robotę. Tak trzymaj!</span>'; }}});$('prev').disabled=i===0;$('prev').style.opacity=i===0?'.35':'1';$('next').textContent=i===d.items.length-1?'Zamknij ✓':'Następne ćwiczenie →';$('modal').classList.add('open');document.body.style.overflow='hidden'}
+
+function close(){ $('modal').classList.remove('open');document.body.style.overflow=''}
+
+$('close').onclick=close;$('modal').onclick=e=>{if(e.target===$('modal'))close()};document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});$('prev').onclick=()=>{if(ex>0)open(ex-1)};$('next').onclick=()=>{if(ex<plan[day].items.length-1)open(ex+1);else{if(day===2)toast('OSTATNI TRENING ZALICZONY! KRYSTIAN, DANIEL JEST DUMNY! 🏆');close()}};$('search').oninput=renderGrid;$('reset').onclick=()=>{if(confirm('Wyczyścić cały postęp Krystiana?')){done={};save();renderGrid();toast('Krystian, nowy start. Lecimy od początku!')}};function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100)}
+
+renderDays();renderGrid();update();
+
+</script></body></html>
